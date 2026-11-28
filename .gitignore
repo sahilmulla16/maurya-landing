@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production build output
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Editor
+.env
+.env.local
+.env.*.local
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Temporary test crops and debugging screenshots
+screenshot_*.png
+crop_*.png
+sim_*.png
+thumb_*.png
+test_cover_1280.png
+test_wa_preview.html
+wa_badge_reference.png
+wa_comparison_side_by_side.png
+wa_cur.png
+wa_extracted_badge.png
+wa_icon_crop.png
+wa_icon_tight.png
+wa_ref.png
+wa_ref_direct_crop.png
+btn_wa_full.png
+bg_thumbnail.png

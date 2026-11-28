@@ -1,0 +1,459 @@
+/* ==========================================================================
+   Maurya Ethnic Wear - Production Landing Page Stylesheet
+   Pixel-Accurate Container Query Architecture (845 x 1862 Reference Canvas)
+   ========================================================================== */
+
+:root {
+  /* Materials & Colors */
+  --color-bg-base: #F6EEE3;
+  --color-bg-edge: #F5ECE1;
+  --color-text-primary: #36200E;
+  --color-gold: #BF923D;
+  --color-gold-deep: #B58632;
+  --color-gold-border: #C8A355;
+  --color-gold-rule: #BF923D;
+  --color-circle-border: #C8A355;
+  --color-circle-bg-top: #FAF5EE;
+  --color-circle-bg-bot: #F2E8DC;
+  
+  /* Typography stacks */
+  --font-serif-display: 'Playfair Display', 'Cormorant Garamond', 'Baskervville', Georgia, serif;
+  --font-serif-body: 'Baskervville', 'Cormorant Garamond', Georgia, serif;
+  --font-sans-tagline: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg-edge);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-bg-base);
+  background-image: url('./assets/background.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif-body);
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(191, 146, 61, 0.28);
+  color: var(--color-text-primary);
+}
+
+/* Outer Viewport Wrapper */
+.page-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* 845 x 1862 Composition Canvas with Container Query Context */
+.canvas-container {
+  container-type: inline-size;
+  container-name: canvas;
+  width: 100%;
+  max-width: 845px;
+  /* Scaled natural canvas height based on 845 x 1862 reference */
+  min-height: calc(100cqw * 1862 / 845);
+  background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: calc(100cqw * 60 / 845);
+  user-select: text;
+}
+
+/* --------------------------------------------------------------------------
+   1. Brand Lockup
+   -------------------------------------------------------------------------- */
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* Emblem begins around y = 205 in 845px reference */
+  margin-top: calc(100cqw * 205 / 845);
+}
+
+.emblem-wrapper {
+  width: calc(100cqw * 355 / 845);
+  height: calc(100cqw * 355 / 845);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.emblem-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 calc(100cqw * 6 / 845) calc(100cqw * 16 / 845) rgba(54, 32, 14, 0.08));
+}
+
+/* Wordmark */
+.brand-wordmark {
+  font-family: var(--font-serif-display);
+  font-size: calc(100cqw * 102 / 845);
+  font-weight: 500;
+  line-height: 1.0;
+  letter-spacing: calc(100cqw * 1 / 845);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-top: calc(100cqw * 14 / 845);
+  margin-bottom: 0;
+}
+
+/* Descriptor with Gold Rules */
+.descriptor-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: calc(100cqw * 18 / 845);
+}
+
+.gold-rule {
+  width: calc(100cqw * 130 / 845);
+  height: max(1.5px, calc(100cqw * 1.5 / 845));
+  background: var(--color-gold-rule);
+  display: inline-block;
+  opacity: 0.95;
+}
+
+.descriptor-text {
+  font-family: var(--font-serif-body);
+  font-size: calc(100cqw * 22 / 845);
+  font-weight: 500;
+  letter-spacing: calc(100cqw * 14 / 845);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  margin: 0 calc(100cqw * 18 / 845);
+  padding-left: calc(100cqw * 14 / 845); /* Compensate for trailing letter-spacing */
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Tagline
+   -------------------------------------------------------------------------- */
+.tagline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(100cqw * 16 / 845);
+  font-family: var(--font-sans-tagline);
+  font-size: calc(100cqw * 18.5 / 845);
+  font-weight: 600;
+  letter-spacing: calc(100cqw * 6 / 845);
+  color: var(--color-gold-deep);
+  text-transform: uppercase;
+  margin-top: calc(100cqw * 80 / 845);
+  padding-left: calc(100cqw * 6 / 845); /* Balance tracking */
+  white-space: nowrap;
+}
+
+.tagline .bullet {
+  font-size: 0.7em;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   3. Introduction Section
+   -------------------------------------------------------------------------- */
+.intro-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: calc(100cqw * 56 / 845);
+  padding: 0 calc(100cqw * 30 / 845);
+}
+
+.intro-text {
+  font-family: var(--font-serif-body);
+  font-size: calc(100cqw * 37 / 845);
+  line-height: 1.32;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.intro-line {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   4. Social Actions Row
+   -------------------------------------------------------------------------- */
+.social-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: calc(100cqw * 54 / 845);
+}
+
+.social-row {
+  width: calc(100cqw * 670 / 845);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.social-item {
+  width: calc(170px * 100cqw / 845);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  border-radius: calc(100cqw * 18 / 845);
+  padding: calc(100cqw * 4 / 845);
+  outline: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* The Ivory Circular Button */
+.circle-button {
+  width: calc(100cqw * 162 / 845);
+  height: calc(100cqw * 162 / 845);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--color-circle-bg-top) 0%, var(--color-circle-bg-bot) 100%);
+  border: max(1px, calc(100cqw * 1.8 / 845)) solid var(--color-circle-border);
+  box-shadow: 
+    0 calc(100cqw * 6 / 845) calc(100cqw * 20 / 845) rgba(54, 32, 14, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+/* Interactive States for Social Link */
+.social-link:hover .circle-button {
+  transform: translateY(calc(100cqw * -3 / 845));
+  box-shadow: 
+    0 calc(100cqw * 12 / 845) calc(100cqw * 28 / 845) rgba(54, 32, 14, 0.13),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  border-color: var(--color-gold);
+}
+
+.social-link:active .circle-button {
+  transform: translateY(calc(100cqw * 1 / 845));
+  box-shadow: 
+    0 calc(100cqw * 4 / 845) calc(100cqw * 12 / 845) rgba(54, 32, 14, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Official Style Icons Inside Circles */
+.social-icon {
+  display: block;
+}
+
+.icon-google {
+  width: calc(100cqw * 80 / 845);
+  height: calc(100cqw * 80 / 845);
+}
+
+.icon-instagram {
+  width: calc(100cqw * 80 / 845);
+  height: calc(100cqw * 80 / 845);
+}
+
+.icon-whatsapp {
+  width: calc(100cqw * 88 / 845);
+  height: calc(100cqw * 88 / 845);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(100cqw * 2 / 845) calc(100cqw * 4 / 845) rgba(0, 0, 0, 0.12));
+}
+
+/* Captions Below Circles */
+.social-label {
+  margin-top: calc(100cqw * 18 / 845);
+  font-family: var(--font-serif-body);
+  font-size: calc(100cqw * 24 / 845);
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.social-link:hover .social-label {
+  color: #1A0F06;
+}
+
+.label-line {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   5. Website CTA Section
+   -------------------------------------------------------------------------- */
+.cta-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: calc(100cqw * 54 / 845);
+}
+
+.cta-pill {
+  width: calc(100cqw * 664 / 845);
+  height: calc(100cqw * 134 / 845);
+  border-radius: calc(100cqw * 67 / 845);
+  background: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(246, 237, 226, 0.94) 100%);
+  border: max(1px, calc(100cqw * 1.8 / 845)) solid var(--color-gold-border);
+  box-shadow: 
+    0 calc(100cqw * 8 / 845) calc(100cqw * 24 / 845) rgba(54, 32, 14, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 calc(100cqw * 48 / 845) 0 calc(100cqw * 52 / 845);
+  text-decoration: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+  transition: 
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cta-pill:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+.cta-pill:hover {
+  transform: translateY(calc(100cqw * -3 / 845));
+  box-shadow: 
+    0 calc(100cqw * 14 / 845) calc(100cqw * 34 / 845) rgba(54, 32, 14, 0.13),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  border-color: var(--color-gold);
+}
+
+.cta-pill:active {
+  transform: translateY(calc(100cqw * 1 / 845));
+  box-shadow: 
+    0 calc(100cqw * 4 / 845) calc(100cqw * 12 / 845) rgba(54, 32, 14, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Globe Icon */
+.cta-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-globe {
+  width: calc(100cqw * 48 / 845);
+  height: calc(100cqw * 48 / 845);
+  stroke: var(--color-text-primary);
+}
+
+/* Divider Line */
+.cta-divider {
+  width: max(1.5px, calc(100cqw * 1.8 / 845));
+  height: calc(100cqw * 46 / 845);
+  background-color: var(--color-text-primary);
+  opacity: 0.8;
+  margin-left: calc(100cqw * 24 / 845);
+}
+
+/* CTA Label */
+.cta-label {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-serif-body);
+  font-size: calc(100cqw * 33 / 845);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  padding-left: calc(100cqw * 6 / 845); /* Centered optical balance */
+  white-space: nowrap;
+}
+
+/* Chevron */
+.cta-chevron-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-chevron {
+  width: calc(100cqw * 28 / 845);
+  height: calc(100cqw * 28 / 845);
+  stroke: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
+
+/* Narrow mobile text protection */
+@media (max-width: 360px) {
+  .intro-text {
+    font-size: calc(100cqw * 32 / 845);
+  }
+  .descriptor-text {
+    letter-spacing: calc(100cqw * 8 / 845);
+  }
+}
