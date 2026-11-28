@@ -4,6 +4,10 @@
    ========================================================================== */
 
 :root {
+  /* Strictly enforce consistent Light Mode across all devices, browsers and OS dark modes */
+  color-scheme: only light !important;
+  supported-color-schemes: light !important;
+
   /* Materials & Colors */
   --color-bg-base: #F6EEE3;
   --color-bg-edge: #F5ECE1;
@@ -30,14 +34,18 @@
 }
 
 html {
+  color-scheme: only light !important;
+  forced-color-adjust: none !important;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--color-bg-edge);
+  background-color: var(--color-bg-base);
 }
 
 body {
+  color-scheme: only light !important;
+  forced-color-adjust: none !important;
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--color-bg-base);
@@ -46,6 +54,7 @@ body {
   background-position: center top;
   background-repeat: no-repeat;
   color: var(--color-text-primary);
+  -webkit-text-fill-color: var(--color-text-primary);
   font-family: var(--font-serif-body);
   overflow-x: hidden;
   display: flex;
@@ -118,11 +127,13 @@ body {
 /* Wordmark */
 .brand-wordmark {
   font-family: var(--font-serif-display);
-  font-size: calc(100cqw * 102 / 845);
-  font-weight: 500;
+  font-size: calc(100cqw * 104 / 845);
+  font-weight: 600;
   line-height: 1.0;
   letter-spacing: calc(100cqw * 1 / 845);
-  color: var(--color-text-primary);
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
   text-align: center;
   margin-top: calc(100cqw * 14 / 845);
   margin-bottom: 0;
@@ -140,20 +151,23 @@ body {
 .gold-rule {
   width: calc(100cqw * 130 / 845);
   height: max(1.5px, calc(100cqw * 1.5 / 845));
-  background: var(--color-gold-rule);
+  background: var(--color-gold-rule) !important;
   display: inline-block;
   opacity: 0.95;
+  forced-color-adjust: none !important;
 }
 
 .descriptor-text {
   font-family: var(--font-serif-body);
-  font-size: calc(100cqw * 22 / 845);
-  font-weight: 500;
-  letter-spacing: calc(100cqw * 14 / 845);
-  color: var(--color-text-primary);
+  font-size: max(11px, calc(100cqw * 22 / 845));
+  font-weight: 600;
+  letter-spacing: max(3px, calc(100cqw * 14 / 845));
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
   text-transform: uppercase;
   margin: 0 calc(100cqw * 18 / 845);
-  padding-left: calc(100cqw * 14 / 845); /* Compensate for trailing letter-spacing */
+  padding-left: max(3px, calc(100cqw * 14 / 845)); /* Compensate for trailing letter-spacing */
   white-space: nowrap;
 }
 
@@ -166,19 +180,23 @@ body {
   justify-content: center;
   gap: calc(100cqw * 16 / 845);
   font-family: var(--font-sans-tagline);
-  font-size: calc(100cqw * 18.5 / 845);
+  font-size: max(11px, calc(100cqw * 18.5 / 845));
   font-weight: 600;
-  letter-spacing: calc(100cqw * 6 / 845);
-  color: var(--color-gold-deep);
+  letter-spacing: max(2.5px, calc(100cqw * 6 / 845));
+  color: var(--color-gold-deep) !important;
+  -webkit-text-fill-color: var(--color-gold-deep) !important;
+  forced-color-adjust: none !important;
   text-transform: uppercase;
   margin-top: calc(100cqw * 80 / 845);
-  padding-left: calc(100cqw * 6 / 845); /* Balance tracking */
+  padding-left: max(2.5px, calc(100cqw * 6 / 845)); /* Balance tracking */
   white-space: nowrap;
 }
 
 .tagline .bullet {
   font-size: 0.7em;
   opacity: 0.9;
+  color: var(--color-gold-deep) !important;
+  -webkit-text-fill-color: var(--color-gold-deep) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -194,15 +212,19 @@ body {
 
 .intro-text {
   font-family: var(--font-serif-body);
-  font-size: calc(100cqw * 37 / 845);
-  line-height: 1.32;
-  font-weight: 400;
-  color: var(--color-text-primary);
+  font-size: max(16px, calc(100cqw * 37 / 845));
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
   text-align: center;
 }
 
 .intro-line {
   display: block;
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -255,14 +277,16 @@ body {
   min-width: 44px;
   min-height: 44px;
   border-radius: 50%;
-  background: linear-gradient(150deg, var(--color-circle-bg-top) 0%, var(--color-circle-bg-bot) 100%);
-  border: max(1px, calc(100cqw * 1.8 / 845)) solid var(--color-circle-border);
+  background-color: var(--color-circle-bg-top) !important;
+  background-image: linear-gradient(150deg, var(--color-circle-bg-top) 0%, var(--color-circle-bg-bot) 100%) !important;
+  border: max(1px, calc(100cqw * 1.8 / 845)) solid var(--color-circle-border) !important;
   box-shadow: 
     0 calc(100cqw * 6 / 845) calc(100cqw * 20 / 845) rgba(54, 32, 14, 0.08),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
   display: flex;
   align-items: center;
   justify-content: center;
+  forced-color-adjust: none !important;
   transition: 
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
@@ -275,7 +299,7 @@ body {
   box-shadow: 
     0 calc(100cqw * 12 / 845) calc(100cqw * 28 / 845) rgba(54, 32, 14, 0.13),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
-  border-color: var(--color-gold);
+  border-color: var(--color-gold) !important;
 }
 
 .social-link:active .circle-button {
@@ -315,10 +339,12 @@ body {
 .social-label {
   margin-top: calc(100cqw * 18 / 845);
   font-family: var(--font-serif-body);
-  font-size: calc(100cqw * 24 / 845);
-  line-height: 1.2;
-  font-weight: 400;
-  color: var(--color-text-primary);
+  font-size: max(12px, calc(100cqw * 24 / 845));
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -327,11 +353,14 @@ body {
 }
 
 .social-link:hover .social-label {
-  color: #1A0F06;
+  color: #1A0F06 !important;
+  -webkit-text-fill-color: #1A0F06 !important;
 }
 
 .label-line {
   display: block;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
 }
 
 /* --------------------------------------------------------------------------
@@ -348,17 +377,20 @@ body {
   width: calc(100cqw * 664 / 845);
   height: calc(100cqw * 134 / 845);
   border-radius: calc(100cqw * 67 / 845);
-  background: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(246, 237, 226, 0.94) 100%);
-  border: max(1px, calc(100cqw * 1.8 / 845)) solid var(--color-gold-border);
+  background-color: #FAF5EE !important;
+  background-image: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(246, 237, 226, 0.94) 100%) !important;
+  border: max(1.5px, calc(100cqw * 1.8 / 845)) solid var(--color-gold-border) !important;
   box-shadow: 
     0 calc(100cqw * 8 / 845) calc(100cqw * 24 / 845) rgba(54, 32, 14, 0.08),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
   display: flex;
   align-items: center;
   box-sizing: border-box;
   padding: 0 calc(100cqw * 48 / 845) 0 calc(100cqw * 52 / 845);
   text-decoration: none;
-  color: var(--color-text-primary);
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
   cursor: pointer;
   outline: none;
   transition: 
@@ -378,7 +410,7 @@ body {
   box-shadow: 
     0 calc(100cqw * 14 / 845) calc(100cqw * 34 / 845) rgba(54, 32, 14, 0.13),
     inset 0 1px 2px rgba(255, 255, 255, 0.95);
-  border-color: var(--color-gold);
+  border-color: var(--color-gold) !important;
 }
 
 .cta-pill:active {
@@ -398,16 +430,18 @@ body {
 .icon-globe {
   width: calc(100cqw * 48 / 845);
   height: calc(100cqw * 48 / 845);
-  stroke: var(--color-text-primary);
+  stroke: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
 }
 
 /* Divider Line */
 .cta-divider {
   width: max(1.5px, calc(100cqw * 1.8 / 845));
   height: calc(100cqw * 46 / 845);
-  background-color: var(--color-text-primary);
+  background-color: var(--color-text-primary) !important;
   opacity: 0.8;
   margin-left: calc(100cqw * 24 / 845);
+  forced-color-adjust: none !important;
 }
 
 /* CTA Label */
@@ -415,9 +449,11 @@ body {
   flex: 1;
   text-align: center;
   font-family: var(--font-serif-body);
-  font-size: calc(100cqw * 33 / 845);
-  font-weight: 500;
-  color: var(--color-text-primary);
+  font-size: max(16px, calc(100cqw * 33 / 845));
+  font-weight: 600;
+  color: var(--color-text-primary) !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
   padding-left: calc(100cqw * 6 / 845); /* Centered optical balance */
   white-space: nowrap;
 }
@@ -432,7 +468,8 @@ body {
 .icon-chevron {
   width: calc(100cqw * 28 / 845);
   height: calc(100cqw * 28 / 845);
-  stroke: var(--color-text-primary);
+  stroke: var(--color-text-primary) !important;
+  forced-color-adjust: none !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -455,5 +492,87 @@ body {
   }
   .descriptor-text {
     letter-spacing: calc(100cqw * 8 / 845);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Force Traditional Light Theme in all Dark Mode Environments
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root, html, body {
+    color-scheme: only light !important;
+    background-color: var(--color-bg-base) !important;
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .brand-wordmark {
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .descriptor-text {
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .gold-rule {
+    background: var(--color-gold-rule) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .intro-text, .intro-line {
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .tagline, .tagline span, .tagline .bullet {
+    color: var(--color-gold-deep) !important;
+    -webkit-text-fill-color: var(--color-gold-deep) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .circle-button {
+    background-color: #FAF5EE !important;
+    background-image: linear-gradient(150deg, #FAF5EE 0%, #F2E8DC 100%) !important;
+    border-color: var(--color-circle-border) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .social-link {
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .social-label, .label-line {
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .cta-pill {
+    background-color: #FAF5EE !important;
+    background-image: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(246, 237, 226, 0.94) 100%) !important;
+    border-color: var(--color-gold-border) !important;
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .cta-label, .cta-divider {
+    color: var(--color-text-primary) !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    background-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .icon-globe, .icon-chevron {
+    stroke: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
   }
 }
