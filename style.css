@@ -363,6 +363,12 @@ body {
   -webkit-text-fill-color: inherit;
 }
 
+/* Global Tap Highlight & Focus Reset */
+a, button, .circle-button, .cta-pill {
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+}
+
 /* --------------------------------------------------------------------------
    5. Website CTA Section
    -------------------------------------------------------------------------- */
@@ -375,14 +381,15 @@ body {
 
 .cta-pill {
   width: calc(100cqw * 664 / 845);
+  min-height: 56px;
   height: calc(100cqw * 134 / 845);
-  border-radius: calc(100cqw * 67 / 845);
+  border-radius: 9999px !important;
   background-color: #FAF5EE !important;
-  background-image: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(246, 237, 226, 0.94) 100%) !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F5EAE0 100%) !important;
   border: max(1.5px, calc(100cqw * 1.8 / 845)) solid var(--color-gold-border) !important;
   box-shadow: 
-    0 calc(100cqw * 8 / 845) calc(100cqw * 24 / 845) rgba(54, 32, 14, 0.08),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+    0 calc(100cqw * 6 / 845) calc(100cqw * 20 / 845) rgba(191, 146, 61, 0.20),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -391,33 +398,42 @@ body {
   color: var(--color-text-primary) !important;
   -webkit-text-fill-color: var(--color-text-primary) !important;
   forced-color-adjust: none !important;
+  outline: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
   cursor: pointer;
-  outline: none;
   transition: 
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
+}
+
+.cta-pill:focus,
+.cta-pill:active,
+.cta-pill:visited {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  border-color: var(--color-gold-border) !important;
 }
 
 .cta-pill:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-gold) !important;
+  outline-offset: 3px !important;
 }
 
 .cta-pill:hover {
   transform: translateY(calc(100cqw * -3 / 845));
   box-shadow: 
-    0 calc(100cqw * 14 / 845) calc(100cqw * 34 / 845) rgba(54, 32, 14, 0.13),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    0 calc(100cqw * 12 / 845) calc(100cqw * 28 / 845) rgba(191, 146, 61, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
   border-color: var(--color-gold) !important;
 }
 
 .cta-pill:active {
   transform: translateY(calc(100cqw * 1 / 845));
   box-shadow: 
-    0 calc(100cqw * 4 / 845) calc(100cqw * 12 / 845) rgba(54, 32, 14, 0.08),
-    inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    0 calc(100cqw * 3 / 845) calc(100cqw * 10 / 845) rgba(191, 146, 61, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
 }
 
 /* Globe Icon */
@@ -425,23 +441,29 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .icon-globe {
   width: calc(100cqw * 48 / 845);
   height: calc(100cqw * 48 / 845);
+  min-width: 22px;
+  min-height: 22px;
   stroke: var(--color-text-primary) !important;
+  stroke-width: 2.2 !important;
   forced-color-adjust: none !important;
 }
 
-/* Divider Line */
+/* Divider Line - Warm Gold */
 .cta-divider {
   width: max(1.5px, calc(100cqw * 1.8 / 845));
   height: calc(100cqw * 46 / 845);
-  background-color: var(--color-text-primary) !important;
-  opacity: 0.8;
+  min-height: 22px;
+  background-color: var(--color-gold-border) !important;
+  opacity: 0.9;
   margin-left: calc(100cqw * 24 / 845);
   forced-color-adjust: none !important;
+  flex-shrink: 0;
 }
 
 /* CTA Label */
@@ -449,12 +471,13 @@ body {
   flex: 1;
   text-align: center;
   font-family: var(--font-serif-body);
-  font-size: max(16px, calc(100cqw * 33 / 845));
-  font-weight: 600;
+  font-size: max(17px, calc(100cqw * 35 / 845)) !important;
+  font-weight: 600 !important;
   color: var(--color-text-primary) !important;
   -webkit-text-fill-color: var(--color-text-primary) !important;
   forced-color-adjust: none !important;
   padding-left: calc(100cqw * 6 / 845); /* Centered optical balance */
+  letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
@@ -463,12 +486,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .icon-chevron {
   width: calc(100cqw * 28 / 845);
   height: calc(100cqw * 28 / 845);
+  min-width: 16px;
+  min-height: 16px;
   stroke: var(--color-text-primary) !important;
+  stroke-width: 2.8 !important;
   forced-color-adjust: none !important;
 }
 
@@ -557,17 +584,21 @@ body {
 
   .cta-pill {
     background-color: #FAF5EE !important;
-    background-image: linear-gradient(180deg, rgba(252, 248, 242, 0.96) 0%, rgba(246, 237, 226, 0.94) 100%) !important;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #F5EAE0 100%) !important;
     border-color: var(--color-gold-border) !important;
     color: var(--color-text-primary) !important;
     -webkit-text-fill-color: var(--color-text-primary) !important;
     forced-color-adjust: none !important;
   }
 
-  .cta-label, .cta-divider {
+  .cta-label {
     color: var(--color-text-primary) !important;
     -webkit-text-fill-color: var(--color-text-primary) !important;
-    background-color: var(--color-text-primary) !important;
+    forced-color-adjust: none !important;
+  }
+
+  .cta-divider {
+    background-color: var(--color-gold-border) !important;
     forced-color-adjust: none !important;
   }
 
